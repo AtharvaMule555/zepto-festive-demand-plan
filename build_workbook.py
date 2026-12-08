@@ -19,7 +19,7 @@ for i,cat in enumerate(["Dry Fruits & Gifting","Pooja & Decor","Snacks & Beverag
 ws["A7"]="Grand Total"; ws["B7"]="=SUM(B2:B5)"; ws["C7"]="=SUM(C2:C5)"; ws["D7"]="=C7-B7"; ws["E7"]="=D7/B7"
 ws=wb.create_sheet("Focus Stats"); ws.append(["sku_id","sku_name","category","n_weeks","baseline_mean","median","mean_minus_median","sd","standard_error","margin_of_error","ci_low","ci_high","category_uplift","planned_weekly_units","committed_weekly_units","planned_sd","cover_probability","status","full_cover_level","topup_units","shape_flag","Matches Part A?"])
 for row,sid in enumerate(focus_ids,2):
- pos=[i for i,r in enumerate(focus,2) if int(r["sku_id"])==sid]; lo,hi=min(pos),max(pos); block=f"'Focus Weeks'!$E$${lo}:$E$${hi}"
+ pos=[i for i,r in enumerate(focus,2) if int(r["sku_id"])==sid]; lo,hi=min(pos),max(pos); block=f"'Focus Weeks'!$E${lo}:$E${hi}"
  ws.append([sid,by_id[sid]["sku_name"],by_id[sid]["category"],f"=COUNT({block})",f"=AVERAGE({block})",f"=MEDIAN({block})",f"=E{row}-F{row}",f"=STDEV({block})",f"=H{row}/SQRT(D{row})",f"=1.96*I{row}",f"=E{row}-J{row}",f"=E{row}+J{row}",f"=VLOOKUP(A{row},Plan!$A$2:$H$21,6,FALSE)",f"=VLOOKUP(A{row},Plan!$A$2:$H$21,7,FALSE)",f"=VLOOKUP(A{row},Plan!$A$2:$H$21,8,FALSE)",f"=H{row}*M{row}",f"=NORMDIST(O{row},N{row},P{row},TRUE)",f'=IF(Q{row}>=0.8,"Covered","Top-up needed")',f"=N{row}+2*P{row}",f'=IF(R{row}="Top-up needed",ROUND(S{row}-O{row},0),0)',f'=IF(OR(G{row}>0.5*H{row},G{row}<-0.5*H{row}),"Review","OK")',f'=IF(AND(ROUND(E{row},2)=VLOOKUP(A{row},Plan!$A$2:$H$21,5,FALSE),D{row}=VLOOKUP(A{row},Plan!$A$2:$H$21,4,FALSE)),"Yes","No")'])
 for sh in wb.worksheets:
  sh.freeze_panes="A2"; sh.auto_filter.ref=sh.dimensions; sh.row_dimensions[1].height=34
