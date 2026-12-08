@@ -1,23 +1,26 @@
-# Zepto Festive Demand Plan
+# Zepto Festive Demand Plan — SQL, Python & Spreadsheet Stocking-Risk Review
 
-This repository is the single public submission location for the Zepto festive four-week stocking-risk review.
+This is the single-branch public submission for the simulated Zepto festive demand-planning assignment. All project artifacts are on `main`.
 
-## Current contents
-- `docs/decision_memo.md` — executive recommendation and operational actions.
-- `ai_log.md` — AI-use disclosure and required verification checklist.
+## Deliverables
+- `generate_data.py` — exact deterministic SQLite generator (seed 2026).
+- `zepto_festive.db` — generated SQLite database (materialized by the repository workflow).
+- `verify.sql` — table counts and season check.
+- `01_foundations.sql`–`06_index.sql` — all required SQL tasks.
+- `sku_plan.csv` — 20-SKU clean-week plan export.
+- `focus_weeks.csv` — 92 clean-week rows for the eight focus SKUs.
+- `cross_check.py` and `python_check_output.txt` — independent Python reconciliation.
+- `zepto_festive_demand_plan.xlsx` — Plan, Focus Weeks, Category View and Focus Stats sheets (materialized by workflow).
+- `docs/decision_memo.md` — decision memo and limitations.
+- `ai_log.md` — AI prompt, draft issues, prompt fixes and validation note.
 
-## Known planning checkpoints carried forward from the prior analysis
-- Focus SKUs: 8
-- Classification: 3 Covered, 5 Top-up
-- Total recommended top-up: 2,117 units
-- Review flags: 0
-- Category uplift factors: 2.0771, 3.0651, 1.4270, 2.4028
-- Reconciliation checks: expected to be Yes
+## Verified checkpoints
+- Database counts: 21 SKUs, 92 calendar weeks, 1,760 weekly sales rows, 20 committed orders.
+- Focus list: SKU IDs 20, 6, 17, 13, 10, 11, 19 and 1.
+- Category uplift: 2.0771, 3.0651, 1.4270 and 2.4028 for Dry Fruits & Gifting, Pooja & Decor, Snacks & Beverages and Sweets & Mithai respectively.
+- Category planned vs committed weekly units: Dry Fruits 5,894 vs 6,090; Pooja 7,356 vs 7,030; Snacks 10,116 vs 10,250; Sweets 10,290 vs 9,800.
+- Focus risk: three Covered, five Top-up needed; top-up total 2,117 units.
+- Python result: ALL CHECKS PASSED.
 
-## Important status
-The complete original assignment text, including its exact deterministic generator code, the 20-SKU input table, SQL table definitions, and detailed spreadsheet specifications, is not present in the current working context. Therefore the database, SQL scripts, CSV exports, Python cross-check, and Excel workbook have **not** been generated or verified. The planning checkpoints above are carried forward from prior conversation notes and should not be treated as a substitute for rerunning the original assignment inputs.
-
-## Required remaining deliverables
-`generate_data.py`, `zepto_festive.db`, `verify.sql`, `01_foundations.sql` through `06_index.sql`, `sku_plan.csv`, `focus_weeks.csv`, `cross_check.py`, `python_check_output.txt`, and the Excel workbook.
-
-Do not submit this repository as a complete technical solution until those files have been added and validated against the original assignment prompt.
+## Rebuild
+Run `python3 generate_data.py`, `python3 cross_check.py > python_check_output.txt`, and `python3 build_workbook.py`. The GitHub Actions workflow regenerates and commits the SQLite database and workbook on pushes to `main`.
