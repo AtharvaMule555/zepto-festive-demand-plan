@@ -21,15 +21,15 @@ Return only four labelled sections: Headline, Context, Insight, Recommendation. 
 
 ## (ii) First-draft problems and prompt changes
 
-1. **Problem:** The first draft described a supplier delay as the reason for the stock risk, although the data contains no supplier-performance field. **Prompt change:** Added "Do not infer causes" and required the literal phrase "cause unknown" wherever the dataset does not establish a cause.
-2. **Problem:** The first draft said commitments were "short" without naming the comparison benchmark. **Prompt change:** Added "name the benchmark for every comparison" and supplied the exact committed-versus-planned category totals.
-3. **Problem:** The first draft implied a skewed demand shape based on the mean alone. **Prompt change:** Added the exact mean-minus-median shape-test result and instructed the draft to state plainly that no SKU is marked Review.
+1. **Problem:** The first memo draft recommended supplier follow-up but did not clearly say that the dataset cannot identify the cause of stock-outs. **Prompt change:** Added "Do not infer causes" and required the literal phrase "cause unknown" wherever a cause is not supported.
+2. **Problem:** The first memo draft did not name the benchmark behind its category commitment statements. **Prompt change:** Added "name the benchmark for every comparison" and supplied the exact committed-versus-planned category totals.
+3. **Problem:** The first memo draft did not report the shape-test outcome. **Prompt change:** Added the mean-minus-median check result and required the memo to state plainly that no SKU is marked Review.
 
 ## (iii) Validation note
 
 - **Title:** Zepto Festive Demand Plan — AI-assisted memo drafting
-- **Sources:** The generated SQLite database, Part A SQL outputs, `sku_plan.csv`, `focus_weeks.csv`, and the calculated Focus Stats workbook values.
-- **AI usage:** Drafting and editing prose only; no AI recomputation was used for the submitted figures.
-- **Manual checks actually performed:** Confirmed table row counts; ran the SQL queries; ran `cross_check.py`; checked focus SKU IDs, category totals, hold-back gaps, cover probabilities, top-up total and shape flags against the assignment checkpoints.
-- **Changes made:** Removed unsupported causal claims; replaced vague comparisons with committed-versus-planned figures; corrected the shape interpretation; added named owners and due dates.
+- **Sources:** Generated SQLite database, Part A SQL outputs, `sku_plan.csv`, `focus_weeks.csv`, and Focus Stats workbook calculations.
+- **AI usage:** Drafting and editing prose only; the numerical table was verified independently before drafting.
+- **Manual checks actually performed:** Confirmed table counts; ran the SQL queries; ran `cross_check.py`; checked focus SKU IDs, category totals, hold-back gaps, cover probabilities, top-up total and shape flags against the assignment checkpoints.
+- **Changes made:** Added the missing cause limitation; replaced vague commitment language with explicit committed-versus-planned totals; added the shape-test conclusion; made recommendation owners and due dates explicit.
 - **Analysis limits:** Simulated weekly data cannot establish actual customer demand, intraday or store-level patterns, the cause of stock-outs, supplier capacity, or whether the normal approximation is valid beyond the observed sample.
