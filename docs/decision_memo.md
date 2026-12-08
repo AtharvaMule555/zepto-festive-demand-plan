@@ -1,28 +1,18 @@
-# Decision Memo: Zepto Festive Demand Plan
+# Decision Memo — Zepto Festive Demand Plan
 
-**To:** Category Leads and Festive Operations Team  
-**Subject:** Four-week festive stocking-risk review
+## Headline
+Five of eight focus SKUs need top-ups totalling 2,117 units; three are Covered against the planned weekly demand.
 
-## Executive recommendation
-Use targeted supplier top-ups for the eight focus SKUs rather than applying a uniform uplift across the catalogue. The planning output classifies three focus SKUs as Covered and five as Top-up, with a combined recommended top-up of 2,117 units. No focus SKU is classified as Review.
+## Context
+The decision is whether committed weekly units cover planned weekly units for the four-week festive period. Category committed-versus-planned totals are Dry Fruits & Gifting 6,090 vs 5,894; Pooja & Decor 7,030 vs 7,356; Snacks & Beverages 10,250 vs 10,116; and Sweets & Mithai 9,800 vs 10,290. Stock-out incidence was 22.50% of festive SKU-weeks versus 6.01% of regular SKU-weeks.
 
-## Findings
-The four category uplift factors used in the independent cross-check are 2.0771, 3.0651, 1.4270 and 2.4028. This variation supports category-specific demand assumptions and SKU-level coverage checks instead of a single portfolio-wide multiplier.
-
-## Actions
-1. Confirm supplier capacity and delivery dates for the five Top-up SKUs.
-2. Secure the aggregate 2,117-unit top-up and allocate it using the SKU-level plan.
-3. Retain current commitments for the three Covered SKUs; avoid blanket buying.
-4. Refresh stock, sell-through, and remaining-horizon demand weekly.
-5. Escalate supplier delays or material demand deviations to category leads.
-
-## Decision rule
-- **Covered:** committed supply meets forecast demand plus the defined buffer.
-- **Top-up:** committed supply is below the required quantity; procure the calculated shortfall.
-- **Review:** data quality or an exceptional constraint requires manual validation.
-
-## Controls and limitations
-SQL results must reconcile to an independent Python calculation. The focus set should contain eight SKUs, classifications should total three Covered and five Top-up, and reconciliation checks should read Yes. The uplift factors are planning estimates, not guarantees. Before purchase orders are changed, validate live inventory, open POs, supplier lead times, shelf life, storage capacity, and current promotions.
+## Insight
+Top-up is needed for SKUs 17, 13, 11, 19 and 1; their calculated top-ups are 429, 127, 249, 777 and 535 units respectively. SKUs 20, 6 and 10 are Covered. The hold-back check shows category average actual-versus-baseline gaps from -3.37% to +2.12%, indicating modest historical error in this test window. No focus SKU is marked Review by the mean-versus-median shape rule, so the supplied bell-curve assumption is not flagged by that check.
 
 ## Recommendation
-Approve targeted follow-up for the five Top-up SKUs, preserve commitments for the three Covered SKUs, and review exceptions weekly.
+- Confirm 2,117 total top-up units with suppliers — Category Leads — before the first festive purchase cut-off.
+- Prioritise SKUs 19 and 1, then 17, 11 and 13, using the SKU-level quantities above — Procurement — before dispatch schedules are locked.
+- Recheck stock and sell-through against the remaining-week plan — Demand Planning — at each weekly review.
+
+## Limitations
+The data is simulated, not observed Zepto demand. Weekly aggregates cannot show intraday peaks, substitutions, lost baskets or store-level variation. Stock-out days are a proxy for censored demand and do not reveal the units customers could not buy; cause unknown. The normal-distribution probability assumes a bell-shaped demand distribution and uses only 12 or fewer clean weeks per SKU. Supplier capacity, current inventory and promotion changes are not represented.
